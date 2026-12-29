@@ -200,9 +200,7 @@ function mergePermissions(map: Map<ToolCategory, Set<ToolPermission>>, cat: Tool
 /** Default value for OMADA_TOOL_CATEGORIES */
 export const DEFAULT_TOOL_CATEGORIES = 'dashboard:r,client-insights:r,clients:r,devices-all:r';
 
-const createBooleanStringSchema = (
-    defaultValue: boolean
-): z.ZodEffects<z.ZodOptional<z.ZodUnion<[z.ZodLiteral<'true'>, z.ZodLiteral<'false'>]>>, boolean, 'true' | 'false' | undefined> =>
+const createBooleanStringSchema = (defaultValue: boolean) =>
     z
         .union([z.literal('true'), z.literal('false')])
         .optional()
@@ -278,26 +276,16 @@ const envSchema = z
             path: ['httpBindAddr'],
         }
     )
-    .refine(
-        (data) => {
-            // Validate httpAllowedOrigins if provided
-            if (data.httpAllowedOrigins) {
-                for (const origin of data.httpAllowedOrigins) {
-                    if (!isValidOrigin(origin)) {
-                        return false;
-                    }
-                }
-            }
-            return true;
-        },
-        (data) => {
-            const invalidOrigin = data.httpAllowedOrigins?.find((origin) => !isValidOrigin(origin));
-            return {
+    .superRefine((data, ctx) => {
+        const invalidOrigin = data.httpAllowedOrigins?.find((origin) => !isValidOrigin(origin));
+        if (invalidOrigin !== undefined) {
+            ctx.addIssue({
+                code: 'custom',
                 message: `MCP_HTTP_ALLOWED_ORIGINS contains invalid origin: ${invalidOrigin}`,
                 path: ['httpAllowedOrigins'],
-            };
+            });
         }
-    );
+    });
 
 /**
  * The resolved Omada connection parameters required to build an OmadaClient.

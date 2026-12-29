@@ -25,7 +25,7 @@
         "docker:push": "docker push ghcr.io/migueltvms/tplink-omada-mcp:latest",
         "prepare": "husky",
         "symlinks:fix": "bash scripts/fix-symlinks.sh",
-        "symlinks:check": "bash -e -c \"for l in AGENTS.md .github/copilot-instructions.md .github/AGENTS.md; do [ -L $l ] || { echo \u274c $l missing; exit 1; }; done && echo \u2705 symlinks OK\""
+        "symlinks:check": "bash -e -c \"for l in AGENTS.md .github/copilot-instructions.md .github/AGENTS.md; do [ -L $l ] || { echo ❌ $l missing; exit 1; }; done && echo ✅ symlinks OK\""
     },
     "keywords": ["mcp", "tp-link", "omada"],
     "engines": {
@@ -39,11 +39,11 @@
         "axios": "^1.13.2",
         "dotenv": "^17.2.3",
         "pino": "^10.1.0",
-        "zod": "^3.25.76"
+        "zod": "^4.6.7"
     },
     "devDependencies": {
-        "@biomejs/biome": "^2.4.6",
-        "@modelcontextprotocol/inspector": "^0.21.1",
+        "@biomejs/biome": "2.4.6",
+        "@modelcontextprotocol/inspector": "^2.21.0",
         "@types/node": "^24.10.0",
         "@vitest/coverage-v8": "^4.0.10",
         "@vitest/ui": "^4.0.8",

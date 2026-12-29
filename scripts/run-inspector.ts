@@ -40,8 +40,7 @@ if (config.useHttp) {
     logger.info(`Starting MCP Inspector for streamable-http transport at ${serverUrl}`);
     logger.info('Note: This assumes the HTTP server is already running. Start it first with MCP_SERVER_USE_HTTP=true.');
 
-    // The MCP Inspector CLI uses 'streamable-http' for the MCP stream transport
-    const inspectorArgs = ['@modelcontextprotocol/inspector', '--transport', 'streamable-http', serverUrl];
+    const inspectorArgs = ['@modelcontextprotocol/inspector', '--transport', 'http', '--server-url', serverUrl];
 
     const child = spawn('npx', inspectorArgs, {
         stdio: 'inherit',

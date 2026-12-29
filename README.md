@@ -127,6 +127,9 @@ The credential is an **Open API application** (Settings → Platform Integration
 Open API, Client Mode), not a controller user account. Give it the most restricted
 role that answers your questions.
 
+For local development, MCP Inspector v2 requires Node.js 24.22.1 or newer in the
+24.x line, or 26.12.1 or newer. The server itself supports Node.js 24 and later.
+
 ### Docker
 
 ```bash

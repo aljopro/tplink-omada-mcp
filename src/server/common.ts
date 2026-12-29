@@ -1,4 +1,5 @@
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
+import type { ShapeOutput } from '@modelcontextprotocol/sdk/server/zod-compat.js';
 import type { RequestHandlerExtra } from '@modelcontextprotocol/sdk/shared/protocol.js';
 import { type CallToolResult, ListResourcesRequestSchema, type ServerNotification, type ServerRequest } from '@modelcontextprotocol/sdk/types.js';
 import { z } from 'zod';
@@ -96,9 +97,9 @@ export type ToolExtra = RequestHandlerExtra<ServerRequest, ServerNotification>;
 
 export function wrapToolHandler<Args extends z.ZodRawShape>(
     name: string,
-    handler: (args: z.objectOutputType<Args, z.ZodTypeAny>, extra: ToolExtra) => Promise<CallToolResult>
-): (args: z.objectOutputType<Args, z.ZodTypeAny>, extra: ToolExtra) => Promise<CallToolResult> {
-    return async (args: z.objectOutputType<Args, z.ZodTypeAny>, extra: ToolExtra): Promise<CallToolResult> => {
+    handler: (args: ShapeOutput<Args>, extra: ToolExtra) => Promise<CallToolResult>
+): (args: ShapeOutput<Args>, extra: ToolExtra) => Promise<CallToolResult> {
+    return async (args: ShapeOutput<Args>, extra: ToolExtra): Promise<CallToolResult> => {
         const sessionId = extra.sessionId ?? 'unknown-session';
         logger.info('Tool invoked', { tool: name, sessionId, args: safeSerialize(args) });
 
